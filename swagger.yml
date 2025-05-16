@@ -1,0 +1,1017 @@
+openapi: 3.0.3
+info:
+  title: Swagger TPC-C - OpenAPI 3.0
+  description: |-
+  termsOfService: http://swagger.io/terms/
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  version: 1.0.11
+externalDocs:
+  description: Find out more about Swagger
+  url: http://swagger.io
+tags:
+  - name: new-order
+    description: New-Order Transaction
+    externalDocs:
+      description: Find out more page 28
+      url: https://www.tpc.org/TPC_Documents_Current_Versions/pdf/tpc-c_v5.11.0.pdf
+  - name: payment
+    description: Payment Transaction
+    externalDocs:
+      description: Find out more page 33
+      url: https://www.tpc.org/TPC_Documents_Current_Versions/pdf/tpc-c_v5.11.0.pdf
+  - name: order-status
+    description: Order-Status Transaction
+    externalDocs:
+      description: Find out more page 37
+      url: https://www.tpc.org/TPC_Documents_Current_Versions/pdf/tpc-c_v5.11.0.pdf
+  - name: delivery
+    description: Delivery Transaction
+    externalDocs:
+      description: Find out more page 40
+      url: https://www.tpc.org/TPC_Documents_Current_Versions/pdf/tpc-c_v5.11.0.pdf
+  - name: stock-level
+    description: Stock-Level Transaction
+    externalDocs:
+      description: Find out more page 44
+      url: https://www.tpc.org/TPC_Documents_Current_Versions/pdf/tpc-c_v5.11.0.pdf
+paths:
+  /warehouses/{w_id}/districts/{d_id}/customers/{c_id}/payments:
+    post:
+      tags:
+        - payment
+      summary: >
+        Makes a payment using a customer identifier.
+      description: >
+        TPC-C standard - The Payment business transaction updates the customer's balance and reflects the payment on the district and warehouse sales statistics.
+        It represents a light-weight, read-write transaction with a high frequency of execution and stringent response time requirements to satisfy online users.
+      operationId: payment-by-customer-id
+      parameters:
+        - name: w_id
+          in: path
+          description: >
+            The warehouse identifier.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+            example: 1
+          required: true
+        - name: d_id
+          in: path
+          description: >
+            The district identifier.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+            maximum: 10
+            example: 5
+          required: true
+        - name: c_id
+          in: path
+          description: >
+            The customer's identifier.
+          schema:
+            type: integer
+            format: int64
+            minimum: 0
+            example: 2086
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentRequestModel'
+        required: true
+      responses:
+        '200':
+          description: >
+            Successful operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentResponseModel'
+        '400':
+          description: >
+            Bad Request. Invalid request parameter(s).
+        '500':
+          description: >
+            Unexpected errors.
+  /warehouses/{w_id}/districts/{d_id}/payments:
+    post:
+      tags:
+        - payment
+      summary: >
+        Makes a payment using a customer last name.
+      description: >
+        TPC-C standard - The Payment business transaction updates the customer's balance and reflects the payment on the district and warehouse sales statistics.
+        It represents a light-weight, read-write transaction with a high frequency of execution and stringent response time requirements to satisfy online users.
+      operationId: payment-by-customer-name
+      parameters:
+        - name: w_id
+          in: path
+          description: >
+            The warehouse identifier.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+            example: 1
+          required: true
+        - name: d_id
+          in: path
+          description: >
+            The district identifier.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+            maximum: 10
+            example: 5
+          required: true
+        - name: c_last
+          in: query
+          description: >
+            A customer last name.
+          schema:
+            type: string
+            example: "ABLEPRESPRES"
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentRequestModel'
+        required: true
+      responses:
+        '200':
+          description: >
+            Successful operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentResponseModel'
+        '400':
+          description: >
+            Bad Request. Invalid request parameter(s).
+        '500':
+          description: >
+            Unexpected errors.
+  /warehouses/{w_id}/districts/{d_id}/customers/{c_id}/orders:
+    get:
+      tags:
+        - order-status
+      summary: >
+        Find the status of an order using a customer identifier.
+      description: >
+        TPC-C standard - The Order-Status business transaction queries the status of a customer's last order.
+        It represents a mid-weight read-only database transaction with a low frequency of execution and response time requirement to satisfy on-line users.
+      operationId: order-status-by-customer-id
+      parameters:
+        - name: w_id
+          in: path
+          description: >
+            The id of the warehouse associated to the current "TPC-C terminal" i.e. the terminal where the order status should be checked.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+            example: 1
+          required: true
+        - name: d_id
+          in: path
+          description: >
+            The id of the district associated to the current "TPC-C terminal" i.e. the terminal where the order status should be checked.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+            maximum: 10
+            example: 5
+          required: true
+        - name: c_id
+          in: path
+          description: >
+            The customer's id.
+          schema:
+            type: integer
+            format: int64
+            minimum: 0
+            example: 2086
+          required: true
+      responses:
+        '200':
+          description: >
+            Successful operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderStatusResponseModel'
+        '400':
+          description: >
+            Bad Request. Invalid request parameter(s).
+        '500':
+          description: >
+            Unexpected errors.
+  /warehouses/{w_id}/districts/{d_id}/orders:
+    get:
+      tags:
+        - order-status
+      summary: >
+        Find the status of an order using the last name of a customer.
+      description: >
+        TPC-C standard - The Order-Status business transaction queries the status of a customer's last order.
+        It represents a mid-weight read-only database transaction with a low frequency of execution and response time requirement to satisfy on-line users.
+      operationId: order-status-by-customer-name
+      parameters:
+        - name: w_id
+          in: path
+          description: >
+            The id of the warehouse associated to the current "TPC-C terminal" i.e. the terminal where the order status should be checked.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+            example: 1
+          required: true
+        - name: d_id
+          in: path
+          description: >
+            The id of the district associated to the current "TPC-C terminal" i.e. the terminal where the order status should be checked.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+            maximum: 10
+            example: 5
+          required: true
+        - name: c_last
+          in: query
+          description: >
+            The customer's last name.
+          schema:
+            type: string
+            example: "ABLEPRESPRES"
+            minLength: 1
+          required: true
+      responses:
+        '200':
+          description: >
+            Successful operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderStatusResponseModel'
+        '400':
+          description: >
+            Bad Request. Invalid request parameter(s).
+        '500':
+          description: >
+            Unexpected errors.
+    post:
+      tags:
+        - new-order
+      summary: >
+        Create a new order.
+      description: >
+        TPC-C standard - The New-Order business transaction consists of entering a complete order through a single database transaction.
+        It represents a mid-weight, read-write transaction with a high frequency of execution and stringent response time requirements to satisfy online users.
+        This transaction is the backbone of the workload.
+        It is designed to place a variable load on the system to reflect online database activity as typically found in production environments.
+      operationId: new-order
+      parameters:
+        - name: w_id
+          in: path
+          description: >
+            The id of the warehouse associated to the current "TPC-C terminal" i.e. the terminal where the new order is created.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+            example: 1
+          required: true
+        - name: d_id
+          in: path
+          description: >
+            The id of the district associated to the current "TPC-C terminal" i.e. the terminal where the new order is created.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+            maximum: 10
+            example: 5
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewOrderRequestModel'
+        required: true
+      responses:
+        '200':
+          description: >
+            Successful operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NewOrderResponseModel'
+        '400':
+          description: >
+            Bad Request. Invalid request parameter(s).
+        '422':
+          description: >
+            The request was well-formed but was not processed successfully due to semantic errors.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NewOrderResponseOnExceptionModel'
+        '500':
+          description: >
+            Unexpected errors.
+  /deliveries:
+    post:
+      tags:
+        - delivery
+      summary: >
+        Deliver some orders.
+      description: >
+        TPC-C standard - The Delivery business transaction consists of processing a batch of 10 new (not yet delivered) orders.
+        Each order is processed (delivered ) in full within the scope of a read-write database transaction.
+        The number of orders delivered as a group (or batched) within the same database transaction is implementation specific.
+      operationId: delivery
+      requestBody:
+        description: Delivers orders.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeliveryRequestModel'
+        required: true
+      responses:
+        '200':
+          description: >
+            Successful operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeliveryResponseModel'
+        '400':
+          description: >
+            Bad Request. Invalid request parameter(s).
+        '500':
+          description: >
+            Unexpected errors.
+  /warehouses/{w_id}/districts/{d_id}/stocks:
+    get:
+      tags:
+        - stock-level
+      summary: >
+        Determines the number of recently sold items that have a stock level below a specified threshold.
+      description: >
+        TPC-C standard - The Stock-Level business transaction determines the number of recently sold items that have a stock level below a specified threshold.
+        It represents a heavy read-only database transaction with a low frequency of execution, a relaxed response time requirement, and relaxed consistency requirements.
+      operationId: stock-level
+      parameters:
+        - name: w_id
+          in: path
+          description: >
+            The id of the warehouse associated to the current "TPC-C terminal" i.e. the terminal where the stock level should be checked.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+            example: 1
+          required: true
+        - name: d_id
+          in: path
+          description: >
+            The id of the district associated to the current "TPC-C terminal" i.e. the terminal where the stock level should be checked.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+            maximum: 10
+            example: 2
+          required: true
+        - name: threshold
+          in: query
+          description: >
+            The threshold of minimum quantity in stock.
+          schema:
+            type: integer
+            format: int64
+            minimum: 10
+            maximum: 20
+            example: 12
+          required: true
+      responses:
+        '200':
+          description: >
+            Successful operation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StockLevelResponseModel'
+        '400':
+          description: >
+            Bad Request. Invalid request parameter(s).
+        '500':
+          description: >
+            Unexpected errors.
+
+components:
+  schemas:
+    NewOrderRequestModel:
+      required:
+        - c_id
+        - order_lines
+      type: object
+      properties:
+        c_id:
+          description: >
+            The customer's id.
+          type: integer
+          format: int64
+          minimum: 1
+          example: 78
+        order_lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/NewOrderRequestOrderLineModel'
+          minItems: 5
+          maxItems: 15
+    NewOrderRequestOrderLineModel:
+      required:
+        - ol_i_id
+        - ol_supply_w_id
+        - ol_quantity
+      type: object
+      properties:
+        ol_i_id:
+          description: >
+            The item id.
+          type: integer
+          format: int64
+        ol_supply_w_id:
+          description: >
+            The id of the warehouse that supply the item.
+          type: integer
+          format: int64
+          minimum: 1
+          example: 10
+        ol_quantity:
+          description: >
+            The item quantity.
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 10
+          example: 10
+    NewOrderAbstractBaseResponseModel:
+      type: object
+      properties:
+        w_id:
+          description: >
+            The id of the warehouse associated to the current "TPC-C terminal" i.e. the terminal where the order was made.
+          type: integer
+          format: int64
+          minimum: 1
+          example: 10
+        d_id:
+          description: >
+            The id of the district associated to the current "TPC-C terminal" i.e. the terminal where the order was made.
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 10
+          example: 2
+        c_id:
+          description: >
+            The customer's id.
+          type: integer
+          format: int64
+          minimum: 1
+          example: 78
+        c_last:
+          description: >
+            The customer's last name.
+          type: string
+          minLength: 1
+        c_credit:
+          description: >
+            The customer's credit.
+          type: number
+          format: float
+          example: 32.1
+        o_id:
+          description: >
+            The order id.
+          type: integer
+    NewOrderResponseModel:
+      allOf: # Combines the main `NewOrderAbstractBaseResponseModel` schema with `NewOrderResponseModel`-specific properties
+        - $ref: '#/components/schemas/NewOrderAbstractBaseResponseModel'
+        - type: object
+          properties:
+            c_discount:
+              description: >
+                The customer's discount.
+              type: number
+              format: float
+            w_tax:
+              description: >
+                The tax of the warehouse associated to the current "TPC-C terminal" i.e. the terminal where the order was made.
+              type: number
+              format: double
+            d_tax:
+              description: >
+                The tax of the district associated to the current "TPC-C terminal" i.e. the terminal where the order was made.
+              type: number
+              format: float
+            o_ol_cnt:
+              description: >
+                The number of order-lines in the proceeded order.
+              type: integer
+              format: int64
+            o_entry_date:
+              description: >
+                The date on which the order was processed.
+              type: string
+              format: date-time
+            total_amount:
+              description: >
+                The order's total amount.
+              type: number
+              format: double
+            order_lines:
+              description: >
+                The order-lines processed.
+              type: array
+              items:
+                $ref: '#/components/schemas/NewOrderResponseOrderLineModel'
+    NewOrderResponseOrderLineModel:
+      type: object
+      properties:
+        ol_supply_w_id:
+          description: >
+            The id of the warehouse that supply the item.
+          type: integer
+          format: int64
+          minimum: 1
+          example: 10
+        ol_i_id:
+          description: >
+            The item id.
+          type: integer
+          format: int64
+        i_name:
+          description: >
+            The item name.
+          type: string
+        ol_quantity:
+          description: >
+            The item quantity.
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 10
+          example: 10
+        s_quantity:
+          description: >
+            The remaining stock quantity for the order line item.
+          type: integer
+          format: int64
+        brand_generic:
+          description: >
+            The item brand.
+          type: string
+          enum: ["G", "B"]
+        i_price:
+          description: >
+            The item price.
+          type: number
+          format: double
+          example: 21.3
+        ol_amount:
+          description: >
+            The order line amount.
+          type: number
+          format: float
+    NewOrderResponseOnExceptionModel:
+      allOf: # Combines the main `NewOrderAbstractBaseResponseModel` schema with `NewOrderResponseOnExceptionModel`-specific properties
+        - $ref: '#/components/schemas/NewOrderAbstractBaseResponseModel'
+        - type: object
+          properties:
+            message:
+              description: >
+                An error message.
+              type: string
+              example: "Item number is not valid"
+    PaymentRequestModel:
+      required:
+        - c_w_id
+        - c_d_id
+        - h_amount
+      type: object
+      properties:
+        c_w_id:
+          description: >
+            The customer's resident "home" warehouse id.
+          type: integer
+          format: int64
+          minimum: 1
+          example: 5
+        c_d_id:
+          description: >
+            The customer's resident "home" district id.
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 10
+          example: 2
+        h_amount:
+          description: >
+            The payment amount.
+          type: number
+          format: float
+          minimum: 1
+          maximum: 432.1
+          example: 7
+    PaymentResponseModel:
+      type: object
+      properties:
+        w_id:
+          description: >
+            The id of the warehouse associated to the current "TPC-C terminal" i.e. the terminal where the payment was made.
+          type: integer
+          format: int64
+          minimum: 1
+          example: 10
+        d_id:
+          description: >
+            The id of the district associated to the current "TPC-C terminal" i.e. the terminal where the payment was made.
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 10
+          example: 2
+        c_id:
+          description: >
+            The customer's id.
+          type: integer
+          format: int64
+          minimum: 1
+          example: 78
+        c_w_id:
+          description: >
+            The customer's resident "home" warehouse id.
+          type: integer
+          format: int64
+          minimum: 1
+          example: 3
+        c_d_id:
+          description: >
+            The customer's resident "home" district id.
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 10
+          example: 7
+        h_amount:
+          description: >
+            The payment amount.
+          type: number
+          format: float
+          minimum: 1
+          maximum: 5000
+          example: 21.0
+        h_date:
+          description: >
+            The payment date.
+          type: string
+          format: date-time
+          minLength: 1
+        w_street_1:
+          description: >
+            The first street information of the warehouse associated to the current "TPC-C terminal" i.e. the terminal where the payment was made.
+          type: string
+          minLength: 1
+        w_street_2:
+          description: >
+            The second street information of the warehouse associated to the current "TPC-C terminal" i.e. the terminal where the payment was made.
+          type: string
+          minLength: 1
+        w_city:
+          description: >
+            The city of the warehouse associated to the current "TPC-C terminal" i.e. the terminal where the payment was made.
+          type: string
+          minLength: 1
+        w_state:
+          description: >
+            The state of the warehouse associated to the current "TPC-C terminal" i.e. the terminal where the payment was made.
+          type: string
+          minLength: 1
+        w_zip:
+          description: >
+            The zip of the warehouse associated to the current "TPC-C terminal" i.e. the terminal where the payment was made.
+          type: string
+          minLength: 1
+        d_street_1:
+          description: >
+            The first street information of the district associated to the current "TPC-C terminal" i.e. the terminal where the payment was made.
+          type: string
+          minLength: 1
+        d_street_2:
+          description: >
+            The second street information of the district associated to the current "TPC-C terminal" i.e. the terminal where the payment was made.
+          type: string
+          minLength: 1
+        d_city:
+          description: >
+            The city of the district associated to the current "TPC-C terminal" i.e. the terminal where the payment was made.
+          type: string
+          minLength: 1
+        d_state:
+          description: >
+            The state of the district associated to the current "TPC-C terminal" i.e. the terminal where the payment was made.
+          type: string
+          minLength: 1
+        d_zip:
+          description: >
+            The zip of the district associated to the current "TPC-C terminal" i.e. the terminal where the payment was made.
+          type: string
+          minLength: 1
+        c_first:
+          description: >
+            The customer's first name.
+          type: string
+          minLength: 1
+        c_middle:
+          description: >
+            The customer's middle name.
+          type: string
+          minLength: 1
+        c_last:
+          description: >
+            The customer's last name.
+          type: string
+          minLength: 1
+        c_street_1:
+          description: >
+            The first street information of the customer.
+          type: string
+          minLength: 1
+        c_street_2:
+          description: >
+            The second street information of the customer.
+          type: string
+          minLength: 1
+        c_city:
+          description: >
+            The customer's city.
+          type: string
+          minLength: 1
+        c_state:
+          description: >
+            The customer's state.
+          type: string
+          minLength: 1
+        c_zip:
+          description: >
+            The customer's zip.
+          type: string
+          minLength: 1
+        c_phone:
+          description: >
+            The customer's phone.
+          type: string
+          minLength: 1
+        c_since:
+          description: >
+            The date on which the customer was registered in the system.
+          type: string
+          format: date-time
+          minLength: 1
+        c_credit:
+          description: >
+            The customer's credit.
+          type: number
+          format: float
+          example: 32.1
+        c_credit_lim:
+          description: >
+            The customer's credit limit.
+          type: number
+          format: float
+          example: 543.21
+        c_discount:
+          description: >
+            The customer's discount.
+          type: number
+          format: float
+          example: 10.0
+        c_balance:
+          description: >
+            The customer's balance.
+          type: number
+          format: float
+          example: 32.1
+        c_data:
+          description: >
+            Miscellaneous customer information.
+            The value will be `null` if c_credit is not equals to "BC".
+          type: string
+          minLength: 0
+          maxLength: 200
+          nullable: true
+    DeliveryRequestModel:
+      type: object
+      properties:
+        w_id:
+          description: >
+            The id of the warehouse associated to the current "TPC-C terminal" i.e. the terminal where the delivery was made.
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+        o_carrier_id:
+          description: >
+            The delivery carrier id.
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 10
+          example: 2
+        district_upper_id:
+          description: >
+            The upper (highest) id of the districts associated to the current "TPC-C terminal" i.e. the terminal where the delivery was made.
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 10
+          example: 10
+    DeliveryResponseModel:
+      type: object
+      properties:
+        w_id:
+          description: >
+            The id of the warehouse associated to the current "TPC-C terminal" i.e. the terminal where the delivery was made.
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+        o_carrier_id:
+          description: >
+            The delivery carrier id.
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 10
+          example: 2
+        message:
+          description: >
+            The delivery message.
+          type: string
+          example: 'Delivery has been queued'
+    OrderStatusResponseModel:
+      type: object
+      properties:
+        w_id:
+          description: >
+            The id of the warehouse associated to the current "TPC-C terminal" i.e. the terminal where the order status was checked.
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+        d_id:
+          description: >
+            The id of the district associated to the current "TPC-C terminal" i.e. the terminal where the order status was checked.
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 10
+          example: 5
+        c_id:
+          description: >
+            The customer id.
+          type: integer
+          format: int64
+          minimum: 0
+          example: 2086
+        c_first:
+          description: >
+            The customer first name.
+          type: string
+          minLength: 1
+          example: "dravxjimbobmgu"
+        c_middle:
+          description: >
+            The customer middle name.
+          type: string
+          minLength: 1
+          example: "OE"
+        c_last:
+          description: >
+            The customer last name.
+          type: string
+          minLength: 1
+          example: "ABLEPRESPRES"
+        c_balance:
+          description: >
+            The customer balance.
+          type: number
+          format: float
+          example: 432.1
+        o_id:
+          description: >
+            The order id.
+          type: integer
+          format: int64
+        o_entry_d:
+          description: >
+            The date on which the order was created.
+          type: string
+          format: date-time
+        o_carrier_id:
+          description: >
+            The carrier id which delivered the order.
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 10
+          example: 4
+        order_lines:
+          description: >
+            The order-lines processed.
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderStatusOrderLineResponseModel'
+    OrderStatusOrderLineResponseModel:
+      type: object
+      properties:
+        ol_supply_w_id:
+          description: >
+            The id of the warehouse that supply the item.
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+        ol_item_id:
+          description: >
+            The item id.
+          type: integer
+          format: int64
+          example: 4242
+        ol_quantity:
+          description: >
+            The item quantity.
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 10
+          example: 10
+        ol_amount:
+          description: >
+            The order line amount.
+          type: number
+          format: float
+          example: 32.1
+        ol_delivery_d:
+          description: >
+            The date on which the order was delivered.
+          type: string
+          format: date-time
+          minLength: 1
+    StockLevelResponseModel:
+      type: object
+      properties:
+        w_id:
+          description: >
+            The id of the warehouse associated to the current "TPC-C terminal" i.e. the terminal where the stock level is checked.
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+        d_id:
+          description: >
+            The id of the district associated to the current "TPC-C terminal" i.e. the terminal where the stock level is checked.
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 10
+          example: 2
+        threshold:
+          description: >
+            The threshold of minimum quantity in stock.
+          type: integer
+          format: int64
+          minimum: 10
+          maximum: 20
+          example: 12
+        low_stock:
+          description: >
+            The number of items having a stock lower than the threshold.
+          type: integer
+          format: int64
+          minimum: 0
+          example: 2
