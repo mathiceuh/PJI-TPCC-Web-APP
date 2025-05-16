@@ -1,0 +1,25 @@
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+        https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd" version="3.0">
+
+    <persistence-unit name="tpcc.datasource.unit" transaction-type="RESOURCE_LOCAL">
+        <description>
+            Persistence unit for TPC-C benchmark with Hibernate
+        </description>
+
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <class>com.oltpbenchmark.benchmarks.tpcc.model.entities.Customer</class>
+        <class>com.oltpbenchmark.benchmarks.tpcc.model.entities.District</class>
+        <class>com.oltpbenchmark.benchmarks.tpcc.model.entities.History</class>
+        <class>com.oltpbenchmark.benchmarks.tpcc.model.entities.Item</class>
+        <class>com.oltpbenchmark.benchmarks.tpcc.model.entities.NewOrder</class>
+        <class>com.oltpbenchmark.benchmarks.tpcc.model.entities.Oorder</class>
+        <class>com.oltpbenchmark.benchmarks.tpcc.model.entities.OrderLine</class>
+        <class>com.oltpbenchmark.benchmarks.tpcc.model.entities.Stock</class>
+        <class>com.oltpbenchmark.benchmarks.tpcc.model.entities.Warehouse</class>
+
+    </persistence-unit>
+
+</persistence>
