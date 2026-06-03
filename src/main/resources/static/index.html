@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joule REST API Dashboard</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-effects">
+    </div>
+
+    <div class="container">
+        <header>
+            <h1><span class="highlight">Joule</span> REST Profiler</h1>
+            <p>Panneau de contrôle énergétique & Intermédiaires REST</p>
+        </header>
+
+        <main>
+            <section class="glass-card panel">
+                <h2><i class="icon">⚡</i> Intermédiaires REST</h2>
+                <p class="subtitle">Activez ou désactivez les filtres pour évaluer leur coût énergétique.</p>
+                
+                <div class="switches-container">
+                    <div class="switch-row">
+                        <div class="switch-info">
+                            <h3>Authentification</h3>
+                            <p>Simulation de hachage SHA-256 lourd pour validation de token.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="toggle-auth">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+
+
+
+                    <div class="switch-row">
+                        <div class="switch-info">
+                            <h3>Cache (Redis/Memcached)</h3>
+                            <p>Simulation d'une recherche en cache mémoire très rapide.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="toggle-cache">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+
+                    <!-- GraphQL Simulation removed -->
+
+                    <!-- Future toggles like cache can go here -->
+                </div>
+            </section>
+
+            <section class="glass-card panel">
+                <h2>Charge de Test (Workload)</h2>
+                <p class="subtitle">Envoyez une requête à destination de l'API pour lancer l'exécution des filtres.</p>
+                
+                <div class="action-box" style="display: flex; flex-direction: column; gap: 15px;">
+                    <!-- Ligne 1 : Reset -->
+                    <div style="display: flex; gap: 15px;">
+                        <button id="btn-reset" class="btn-primary" style="flex: 1; background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);">
+                            Vider la base de données
+                            <div class="btn-glow"></div>
+                        </button>
+                    </div>
+
+                    <!-- Ligne 2 : Injections -->
+                    <div style="display: flex; gap: 15px;">
+                        <button id="btn-inject" class="btn-primary" style="flex: 1; background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                            Injecter 100 Clients (REST)
+                            <div class="btn-glow"></div>
+                        </button>
+                        <button id="btn-inject-graphql" class="btn-primary" style="flex: 1; background: linear-gradient(135deg, #10b981 0%, #059669 100%); border: 2px solid #e10098;">
+                            Injecter 100 Clients (GraphQL)
+                            <div class="btn-glow"></div>
+                        </button>
+                    </div>
+
+                    <!-- Ligne 3 : Lectures -->
+                    <div style="display: flex; gap: 15px;">
+                        <button id="btn-fetch" class="btn-primary" style="flex: 1;">
+                            Récupérer via REST
+                            <div class="btn-glow"></div>
+                        </button>
+                        <button id="btn-fetch-graphql" class="btn-primary" style="flex: 1; background: linear-gradient(135deg, #e10098 0%, #a2006d 100%);">
+                            Récupérer via GraphQL
+                            <div class="btn-glow"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="console-box">
+                    <div class="console-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="console-title">Terminal - Output</span>
+                    </div>
+                    <div class="console-content" id="console-output">
+                        > Système initialisé. En attente de requêtes...
+                    </div>
+                </div>
+                
+                <p class="profiling-instructions">
+                    <strong>Bonus Profiling</strong> : Sur votre terminal, lancez :<br>
+                    <code>sudo joule-profiler phases --token-pattern "__([A-Z_]+)__" -- ./mvnw spring-boot:run</code>
+                </p>
+            </section>
+        </main>
+        
+        <footer>
+            <p>TPC-C Web API Framework • Configuré pour joule-profiler</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
