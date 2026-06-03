@@ -14,6 +14,11 @@ import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.stereotype.Controller;
 
 @Controller
+/**
+ * Ce contrôleur est l'équivalent du contrôleur REST, mais pour l'API GraphQL !
+ * Au lieu de faire des GET/POST sur plusieurs URL, toutes les requêtes arrivent sur /graphql.
+ * On utilise Jackson (ObjectMapper) pour "désérialiser" le JSON complexe en objets Java.
+ */
 public class TpccGraphQLController {
 
     private final NewOrderService newOrderService;
@@ -38,6 +43,11 @@ public class TpccGraphQLController {
         this.objectMapper = objectMapper;
     }
 
+    /**
+     * Mutation : New-Order (Nouvelle Commande)
+     * Reçoit le JSON complet d'une nouvelle commande sous forme de texte (String requestJson),
+     * le transforme en objet Java (NewOrderRequestModel), puis lance la transaction SQL.
+     */
     @MutationMapping
     public String newOrder(@Argument Integer w_id, @Argument Integer d_id, @Argument String requestJson) throws Exception {
         NewOrderRequestModel request = objectMapper.readValue(requestJson, NewOrderRequestModel.class);
@@ -51,6 +61,10 @@ public class TpccGraphQLController {
         }
     }
 
+    /**
+     * Mutation : Payment (Paiement)
+     * Identique au REST, on peut retrouver le client par ID (c_id) ou par nom de famille (c_last).
+     */
     @MutationMapping
     public String payment(
             @Argument Integer w_id,
@@ -70,6 +84,10 @@ public class TpccGraphQLController {
         return objectMapper.writeValueAsString(res);
     }
 
+    /**
+     * Query : Order-Status (Statut de Commande)
+     * C'est une Query (lecture seule) car on ne fait que lire le statut de la commande sans rien modifier en base.
+     */
     @QueryMapping
     public String orderStatus(
             @Argument Integer w_id,
@@ -87,6 +105,10 @@ public class TpccGraphQLController {
         return objectMapper.writeValueAsString(res);
     }
 
+    /**
+     * Mutation : Delivery (Livraison)
+     * Modifie l'état des commandes pour les marquer comme "Livrées".
+     */
     @MutationMapping
     public String delivery(@Argument String requestJson) throws Exception {
         DeliveryRequestModel request = objectMapper.readValue(requestJson, DeliveryRequestModel.class);
@@ -98,6 +120,10 @@ public class TpccGraphQLController {
         }
     }
 
+    /**
+     * Query : Stock-Level (Niveau de Stock)
+     * Lecture simple pour compter combien d'articles sont sous le seuil critique.
+     */
     @QueryMapping
     public String stockLevel(
             @Argument Integer w_id,
